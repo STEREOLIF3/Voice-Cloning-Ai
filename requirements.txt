@@ -1,0 +1,37 @@
+# Core UI
+gradio>=4.44,<5
+# gradio 4.x still imports HfFolder, removed in huggingface_hub 1.x
+huggingface_hub>=0.23,<0.26
+# pyworld imports pkg_resources, removed in setuptools 81+
+setuptools<81
+# gradio 4.44 + gradio_client 1.3 break on pydantic 2.10+ schema generation
+# (additionalProperties: true -> "argument of type 'bool' is not iterable")
+pydantic>=2.7,<2.10
+# gradio 4.44 is incompatible with starlette 1.x (TemplateResponse signature);
+# pin fastapi so a compatible starlette (0.41.x) is resolved.
+fastapi>=0.115,<0.116
+
+# Numerics / DSP
+numpy>=1.24,<2
+scipy>=1.11
+soundfile>=0.12
+librosa>=0.10.1
+matplotlib>=3.7
+pyloudnorm>=0.1.1
+pydub>=0.25.1
+
+# High quality pitch / formant manipulation (DSP voice conversion backend)
+pyworld>=0.3.4
+
+# Deep learning backend (CPU build is fine; used for device detection,
+# Demucs separation, and as the integration point for neural RVC).
+# Install torch + torchaudio from the matching index, e.g. for CPU:
+#   pip install torch==2.3.1 torchaudio==2.3.1 \
+#       --index-url https://download.pytorch.org/whl/cpu
+# torch and torchaudio versions MUST match to avoid libcudart/ABI errors.
+torch>=2.2,<2.4
+torchaudio>=2.2,<2.4
+
+# Source separation (Demucs v4). Optional at runtime: the app falls back to a
+# librosa-based separator if Demucs is unavailable.
+demucs>=4.0.1
