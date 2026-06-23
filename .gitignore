@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# App runtime artifacts
+models/
+output/
+temp/
+*.wav
+*.mp3
+*.pth
+*.index
+*.index.npy
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
